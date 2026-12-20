@@ -4,7 +4,7 @@ import { translatePage, getMessage, setupLanguageAndDirection } from '../utils/i
 import { addBrowserClassToHtml, detectBrowser } from '../utils/browser-detection';
 import DOMPurify from 'dompurify';
 import Defuddle from 'defuddle';
-import { createMarkdownContent } from 'defuddle/full';
+import { createMarkdown } from '../utils/markdown-converter';
 import { getFontCss } from '../utils/font-utils';
 import { ReaderSettings } from '../types/types';
 import dayjs from 'dayjs';
@@ -1242,7 +1242,7 @@ function createHighlightItem(entries: HighlightEntry[], pageUrl: string): HTMLEl
 	copyIcon.setAttribute('data-lucide', 'copy');
 	copyBtn.appendChild(copyIcon);
 	copyBtn.addEventListener('click', async () => {
-		const markdown = entries.map(e => createMarkdownContent(e.data.content || '', pageUrl)).join('\n\n');
+		const markdown = entries.map(e => createMarkdown(e.data.content || '', pageUrl)).join('\n\n');
 		await navigator.clipboard.writeText(markdown);
 		copyBtn.classList.add('is-copied');
 		setButtonIcon(copyBtn, 'check');

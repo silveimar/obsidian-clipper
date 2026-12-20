@@ -3,7 +3,7 @@
 // The caller provides a DocumentParser for their environment.
 
 import DefuddleClass from 'defuddle';
-import { createMarkdownContent } from 'defuddle/full';
+import { createMarkdown } from './utils/markdown-converter';
 import {
 	compileTemplate,
 	type AsyncResolver,
@@ -189,7 +189,7 @@ export async function clip(options: ClipOptions): Promise<ClipResult> {
 	const defuddleResult = defuddle.parse();
 
 	// Convert to markdown
-	const markdownContent = createMarkdownContent(defuddleResult.content, url);
+	const markdownContent = createMarkdown(defuddleResult.content, url, documentParser);
 
 	// Build template variables
 	const variables = buildVariables({

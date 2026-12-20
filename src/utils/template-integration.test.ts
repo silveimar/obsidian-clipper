@@ -8,7 +8,7 @@ import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 
 import { join, basename, extname } from 'path';
 import { parseHTML } from 'linkedom';
 import DefuddleClass from 'defuddle';
-import { createMarkdownContent } from 'defuddle/full';
+import { createMarkdown } from './markdown-converter';
 import { buildVariables, generateFrontmatter, formatPropertyValue } from './shared';
 import { compileTemplate } from './template-compiler';
 import { createAsyncResolver, createSelectorProcessor } from '../api';
@@ -38,7 +38,7 @@ async function runFixture(html: string, url: string, template: FixtureTemplate):
 	// Run defuddle — same as CLI
 	const defuddle = new DefuddleClass(document as unknown as Document, { url });
 	const defuddleResult = defuddle.parse();
-	const markdownContent = createMarkdownContent(defuddleResult.content, url);
+	const markdownContent = createMarkdown(defuddleResult.content, url, { parseFromString: (source: string) => parseHTML(source).document });
 
 	// Build variables from defuddle output — same as CLI
 	const variables = buildVariables({

@@ -7,6 +7,9 @@ export default defineConfig({
 	test: {
 		include: ['src/**/*.test.ts'],
 		globals: true,
+		env: {
+			TZ: 'UTC',
+		},
 		alias: {
 			'webextension-polyfill': new URL('./src/utils/__mocks__/webextension-polyfill.ts', import.meta.url).pathname,
 		},
