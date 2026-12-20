@@ -1,5 +1,5 @@
 import { ExtractedContent } from '../types/types';
-import { createMarkdownContent } from 'defuddle/full';
+import { createMarkdown } from './markdown-converter';
 import { sanitizeFileName } from './string-utils';
 import { buildVariables, addSchemaOrgDataToVariables } from './shared';
 import browser from './browser-polyfill';
@@ -149,7 +149,7 @@ export async function initializePageContent(
 		let selectedMarkdown = '';
 		if (selectedHtml) {
 			content = selectedHtml;
-			selectedMarkdown = createMarkdownContent(selectedHtml, currentUrl);
+			selectedMarkdown = createMarkdown(selectedHtml, currentUrl);
 		}
 
 		// Process highlights after getting the base content
@@ -157,9 +157,9 @@ export async function initializePageContent(
 			content = processHighlights(content, highlights);
 		}
 
-		const markdownBody = createMarkdownContent(content, currentUrl);
+		const markdownBody = createMarkdown(content, currentUrl);
 
-		const highlightsData = collapseGroupsForExport(highlights, c => createMarkdownContent(c, currentUrl));
+		const highlightsData = collapseGroupsForExport(highlights, c => createMarkdown(c, currentUrl));
 
 		const noteName = sanitizeFileName(title);
 
